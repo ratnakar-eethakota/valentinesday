@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        :root {
+            --pink: #ff85a2;
+            --dark-pink: #d63384;
+            --bg: #fff0f3;
+        }
+        body {
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: var(--dark-pink);
+            margin: 0;
+            padding: 20px;
+        }
+        .container { max-width: 600px; margin: auto; }
+        h1 { font-size: 3rem; margin-top: 50px; }
+        p { font-size: 1.2rem; color: #444; }
+
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            height: 100px;
+        }
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        #yesBtn { background-color: var(--pink); color: white; box-shadow: 0 5px 15px rgba(255,133,162,0.4); }
+        #noBtn { background-color: #ddd; color: #666; position: relative; }
+
+        /* Hidden Sections */
+        #successPage, #memorySection, #letter { display: none; }
+
+        .envelope { width: 150px; cursor: pointer; margin: 40px auto; transition: 0.3s; }
+        .f:hover { transform: scale(1.1); }
+        
+        .letter {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: left;
+            margin: 20px auto;
+            line-height: 1.6;
+        }
+
+        /* Memory Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 2px solid var(--pink);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; border-radius: 10px; display: none; }
+        .card p { font-size: 0.9rem; margin-top: 10px; }
+
+        /* Hidden form for Formspree */
+        #responseForm { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainPage">
+        <h1>Will you be my Valentine? ❤️</h1>
+        <p>Hey susi♥️! Even though we're miles apart, I have something important to ask you. ✨</p>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="sendResponse('YES')">YES! 💖</button>
+            <button id="noBtn" onmouseover="moveButton()">No 😢</button>
+        </div>
+    </div>
+
+    <div class="container" id="successPage">
+        <h1>You said YES! 🎉</h1>
+        <p>Distance doesn't change how I feel—I'm the luckiest partner ever. 🥰</p>
+        
+        <img src="https://cdn-icons-png.flaticon.com/512/666/666162.png" class="envelope" onclick="showLetter()">
+        <p>Click the envelope to read your letter</p>
+        
+        <div id="letter" class="letter">
+            Dear susi♥️,<br><br>
+            I love you so much susi♥️ I can express how much I'm loving you more that that I'm missing you more<br><br>
+            No matter how many times we fight but we stay together strong when we love each other<br><br>
+            I will fought for you no matter what the situation is, when you stand beside me.<br><br>
+            Will you be my Valentine? Not just today—every day.<br><br>
+            With all my heart,<br>
+            Ratnakar❤️
+        </div>
+
+        <div id="memorySection">
+            <h2>Our Memories Together 📸</h2>
+            <div class="grid">
+                <div class="card" onclick="reveal(this)"><span>Tap to reveal ✨</span><img src="photo_2026-02-12_14-06-19.jpg" alt="Memory 1"><p>A moment I never want to forget.</p></div>
+                <div class="card" onclick="reveal(this)"><span>Tap to reveal 🌸</span><img src="photo_2026-02-12_14-06-31.jpg" alt="Memory 2"><p>My favorite place is wherever you are.</p></div>
+                <div class="card" onclick="reveal(this)"><span>Tap to reveal 💖</span><img src="photo_2026-02-12_14-06-27.jpg" alt="Memory 3"><p>Us - no distance can change this.</p></div>
+                <div class="card" onclick="reveal(this)"><span>Tap to reveal 💍</span><img src="photo_2026-02-12_14-06-25.jpg" alt="Memory 4"><p>Two hearts, one love.</p></div>
+            </div>
+        </div>
+    </div>
+
+    <form id="responseForm" action="https://formspree.io/f/mreapzky" method="POST">
+        <input type="text" name="answer" id="answerInput">
+    </form>
+
+    <script>
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function sendResponse(answer) {
+            // Fill the hidden form and submit it to Formspree
+            document.getElementById('answerInput').value = answer;
+            const form = document.getElementById('responseForm');
+            
+            fetch(form.action, {
+                method: form.method,
+                body: new FormData(form),
+                headers: { 'Accept': 'application/json' }
+            }).then(() => {
+                console.log("Response sent to your email!");
+            });
+
+            if(answer === 'YES') {
+                document.getElementById('mainPage').style.display = 'none';
+                document.getElementById('successPage').style.display = 'block';
+            }
+        }
+
+        function showLetter() {
+            document.getElementById('letter').style.display = 'block';
+            document.getElementById('memorySection').style.display = 'block';
+        }
+
+        function reveal(card) {
+            card.querySelector('img').style.display = 'block';
+            card.querySelector('span').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
